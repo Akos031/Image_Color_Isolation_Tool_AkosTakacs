@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Color Isolation Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <div class="top-bar">
+        <a href="/" class="back-button">Späť</a>
+    </div>
+
+    <header class="header">
+        <h1>Image Color Isolation Tool</h1>
+        <p>
+            Upload an image, choose one or more colors, and keep them visible while the rest of the image becomes grayscale.
+        </p>
+    </header>
+
+    <main class="main">
+
+        <aside class="control-panel">
+            <h2>Controls</h2>
+
+            <div class="control-group">
+                <label for="imageInput">Upload image</label>
+                <input type="file" id="imageInput" accept="image/*">
+            </div>
+
+            <div class="control-group">
+                <label for="colorPicker">Current color</label>
+
+                <div class="color-row">
+                    <input type="color" id="colorPicker" value="#ff0000">
+                    <input type="text" id="colorHex" value="#FF0000" maxlength="7">
+                </div>
+
+                <button id="addColorBtn" class="small-btn">Add current color</button>
+
+                <p class="small-text">
+                    You can also click directly on the image to select a color.
+                </p>
+            </div>
+
+            <div class="control-group">
+                <label>Selected colors</label>
+                <div id="selectedColors" class="selected-colors"></div>
+            </div>
+
+            <div class="control-group">
+                <label>Preset colors</label>
+
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-color="#ff0000">Red</button>
+                    <button class="preset-btn" data-color="#00aa00">Green</button>
+                    <button class="preset-btn" data-color="#0066ff">Blue</button>
+                    <button class="preset-btn" data-color="#ffd400">Yellow</button>
+                    <button class="preset-btn" data-color="#d8a07a">Skin Tone</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="toleranceRange">
+                    Color tolerance:
+                    <span id="toleranceValue">60</span>
+                </label>
+                <input type="range" id="toleranceRange" min="0" max="150" value="60">
+            </div>
+
+            <div class="control-group checkbox-group">
+                <label for="invertCheckbox">
+                    <input type="checkbox" id="invertCheckbox">
+                    Invert selection
+                </label>
+            </div>
+
+            <div class="buttons">
+                <button id="applyBtn">Apply Effect</button>
+                <button id="resetBtn">Reset</button>
+                <button id="downloadBtn">Download PNG</button>
+                <button id="downloadComparisonBtn">Download Comparison PNG</button>
+            </div>
+
+            <div class="stats-box">
+                <h3>Statistics</h3>
+                <p><strong>Matched pixels:</strong> <span id="matchedPixels">0</span></p>
+                <p><strong>Matched area:</strong> <span id="matchedPercentage">0%</span></p>
+            </div>
+        </aside>
+
+        <section class="canvas-section">
+
+            <div class="canvas-box">
+                <h2>Original Image</h2>
+                <canvas id="originalCanvas"></canvas>
+            </div>
+
+            <div class="canvas-box">
+                <h2>Edited Image</h2>
+                <canvas id="editedCanvas"></canvas>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
